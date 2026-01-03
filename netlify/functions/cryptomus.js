@@ -90,17 +90,3 @@ exports.handler = async (event) => {
       })
     };
   }
-
-  // ===============================
-  // 3️⃣ WEBHOOK (OPTIONAL LOGGING)
-  // ===============================
-  if (
-    event.httpMethod === "POST" &&
-    event.path.endsWith("/webhook")
-  ) {
-    console.log("Webhook received:", event.body);
-    return { statusCode: 200, body: "OK" };
-  }
-
-  return { statusCode: 404, body: "Not Found" };
-};
